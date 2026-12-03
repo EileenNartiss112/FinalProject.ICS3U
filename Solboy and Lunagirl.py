@@ -36,39 +36,64 @@ player_size = 25
 speed = 3
 gravity = 0.8
 jump_strength = -14
+running = True
+current_level = 1
 
 # Walls
+walls1 = [
 
-def create_walls(level_num):
+    # Outer border walls
+    pygame.Rect(0, 0, WIDTH, 20),
+    pygame.Rect(0, HEIGHT - 20, WIDTH, 20),
+    pygame.Rect(0, 0, 20, HEIGHT),
+    pygame.Rect(WIDTH - 20, 0, 20, HEIGHT),
 
-    """Creates and returns a list of wall rectangles for an 800x600 platformer level"""
+]
 
-    walls = [
+walls2 =[
+    pygame.Rect(20, 470, 620, 20),    # Tier 1 (gap on right)
+    pygame.Rect(160, 360, 620, 20),   # Tier 2 (gap on left)
+    pygame.Rect(20, 250, 600, 20),   # Tier 3 (gap on right)
+    pygame.Rect(200, 140, 580, 20)  # Top Exit Tier (gap on left)
+]
 
-        # Outer border walls
-        pygame.Rect(0, 0, WIDTH, 20),
-        pygame.Rect(0, HEIGHT - 20, WIDTH, 20),
-        pygame.Rect(0, 0, 20, HEIGHT),
-        pygame.Rect(WIDTH - 20, 0, 20, HEIGHT),
-
-    ]
-
-    #Maze walls change depending on the level 
-
-    if level_num == 1:
-        walls.append(pygame.Rect(20, 470, 620, 20))    # Tier 1 (gap on right)
-        walls.append(pygame.Rect(160, 360, 620, 20))   # Tier 2 (gap on left)
-        walls.append(pygame.Rect(20, 250, 600, 20))    # Tier 3 (gap on right)
-        walls.append(pygame.Rect(200, 140, 580, 20))   # Top Exit Tier (gap on left)
-
-    elif level_num == 2:
-        walls.append(pygame.Rect(20, 470, 280, 20))    # Tier 1 Left
-        walls.append(pygame.Rect(500, 470, 280, 20))   # Tier 1 Right
-        walls.append(pygame.Rect(240, 360, 320, 20))   # Tier 2 Center Bridge
-        walls.append(pygame.Rect(20, 250, 280, 20))    # Tier 3 Left
-        walls.append(pygame.Rect(500, 250, 280, 20))   # Tier 3 Right
-        walls.append(pygame.Rect(220, 140, 360, 20))   # Top Center Exit Platform
-
-    return walls
+walls3 = [
+    pygame.Rect(20, 470, 280, 20),    # Tier 1 Left
+    pygame.Rect(500, 470, 280, 20),   # Tier 1 Right
+    pygame.Rect(240, 360, 320, 20),   # Tier 2 Center Bridge
+    pygame.Rect(20, 250, 280, 20),   # Tier 3 Left
+    pygame.Rect(500, 250, 280, 20),   # Tier 3 Right
+    pygame.Rect(220, 140, 360, 20),   # Top Center Exit Platform
+]
+   
 
 
+
+
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    if current_level == 1:
+        active_walls = walls1
+    elif current_level == 2:
+        active_walls = walls2
+    elif current_level == 3:
+        active_walls = walls3
+
+    # Make background
+    screen.fill(WHITE)
+    for wall in active_walls:
+        pygame.draw.rect(screen, PURPLE, walls1)
+        pygame.draw.rect(screen, YELLOW, walls2)
+        pygame.draw.rect(screen, ORANGE, walls3)
+    # Update the display
+    pygame.display.flip()
+
+    # Limit the game to 60 FPS
+    clock.tick(60)
+
+
+# Close Pygame
+pygame.quit()
