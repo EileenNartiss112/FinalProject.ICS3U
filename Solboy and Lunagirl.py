@@ -3,6 +3,7 @@ import sys, pygame
 # Initialize Pygame
 pygame.init()
 
+
 # Screen & Grid Settings
 WIDTH = 800
 HEIGHT = 600
@@ -84,10 +85,16 @@ while running:
 
     # Make background
     screen.fill(WHITE)
-    for wall in active_walls:
-        pygame.draw.rect(screen, PURPLE, walls1)
-        pygame.draw.rect(screen, YELLOW, walls2)
-        pygame.draw.rect(screen, ORANGE, walls3)
+
+    for i in walls1:
+        pygame.draw.rect(screen, PURPLE, i)
+
+    for i in walls2:
+            pygame.draw.rect(screen, PURPLE, i)
+
+    for i in walls3:
+        pygame.draw.rect(screen, PURPLE, i)
+
     # Update the display
     pygame.display.flip()
 
