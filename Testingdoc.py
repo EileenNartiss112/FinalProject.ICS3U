@@ -30,9 +30,9 @@ button_font = pygame.font.SysFont("arial", 32)
 
 # Player physics & state
 player_size = 25
-speed = 4
-gravity = 0.8
-jump_strength = -14
+speed = 5
+gravity = 1.2
+jump_strength = -17
 
 # Solboy variables
 solboy_x = 30
@@ -311,10 +311,10 @@ while running:
         pygame.draw.rect(screen, GREEN if luna_at_door else BLACK, luna_door, 3)
 
         # Draw Players
-        solboy_rect = pygame.Rect(solboy_x, solboy_y, player_size, player_size)
+        solboy_rect = pygame.Rect(round(solboy_x), round(solboy_y), player_size, player_size)
         pygame.draw.rect(screen, ORANGE, solboy_rect)
 
-        lunagirl_rect = pygame.Rect(lunagirl_x, lunagirl_y, player_size, player_size)
+        lunagirl_rect = pygame.Rect(round(lunagirl_x), round(lunagirl_y), player_size, player_size)
         pygame.draw.rect(screen, ELECTRIC_PURPLE, lunagirl_rect)
 
         # Draw Transition Fade Overlay
