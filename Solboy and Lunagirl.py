@@ -86,26 +86,37 @@ def check_collision(lunagirl_rect, wall_list):
     return False
 
 # Walls
-walls1 = [
+def create_walls(level_num):
 
-    # Outer border walls
-    pygame.Rect(0, 0, WIDTH, 20),
-    pygame.Rect(0, HEIGHT - 20, WIDTH, 20),
-    pygame.Rect(0, 0, 20, HEIGHT),
-    pygame.Rect(WIDTH - 20, 0, 20, HEIGHT),
-    pygame.Rect(20, 470, 620, 20),
-    pygame.Rect(160, 360, 620, 20),   
-    pygame.Rect(20, 250, 600, 20),   
-    pygame.Rect(200, 140, 580, 20),  
-    pygame.Rect(20, 470, 280, 20), 
-    pygame.Rect(500, 470, 280, 20),   
-    pygame.Rect(240, 360, 320, 20),   
-    pygame.Rect(20, 250, 280, 20),   
-    pygame.Rect(500, 250, 280, 20),   
-    pygame.Rect(220, 140, 360, 20),   
-]
+    """Creates and returns a list of wall rectangles for an 800x600 level"""
 
-   
+    walls = [
+
+        # Outer border walls
+        pygame.Rect(0, 0, WIDTH, 20),
+        pygame.Rect(0, HEIGHT - 20, WIDTH, 20),
+        pygame.Rect(0, 0, 20, HEIGHT),
+        pygame.Rect(WIDTH - 20, 0, 20, HEIGHT),
+
+    ]
+
+    #Maze walls change depending on the level 
+
+    if level_num == 1:
+        walls.append(pygame.Rect(20, 470, 620, 20))    # Tier 1 (gap on right)
+        walls.append(pygame.Rect(160, 360, 620, 20))   # Tier 2 (gap on left)
+        walls.append(pygame.Rect(20, 250, 600, 20))    # Tier 3 (gap on right)
+        walls.append(pygame.Rect(200, 140, 580, 20))   # Top Exit Tier (gap on left)
+
+    elif level_num == 2:
+        walls.append(pygame.Rect(20, 470, 280, 20))    # Tier 1 Left
+        walls.append(pygame.Rect(500, 470, 280, 20))   # Tier 1 Right
+        walls.append(pygame.Rect(240, 360, 320, 20))   # Tier 2 Center Bridge
+        walls.append(pygame.Rect(20, 250, 280, 20))    # Tier 3 Left
+        walls.append(pygame.Rect(500, 250, 280, 20))   # Tier 3 Right
+        walls.append(pygame.Rect(220, 140, 360, 20))   # Top Center Exit Platform
+
+    return walls
 
 
 while running:
