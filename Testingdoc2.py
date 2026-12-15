@@ -29,6 +29,8 @@ title_font = pygame.font.SysFont("arial", 54, bold=True)
 button_font = pygame.font.SysFont("arial", 32)
 
 # Player physics & state
+player_img = pygame.image.load("Solboy(standing).png").convert_alpha()
+player_rect = player_img.get_rect(center=(400, 300)) # Start in the middle
 player_size = 25
 speed = 5
 gravity = 1.2
@@ -204,6 +206,7 @@ while running:
             if keys[pygame.K_LEFT]:
                 solboy_x -= speed
                 solboy_rect = pygame.Rect(solboy_x, solboy_y, player_size, player_size)
+                screen.blit(player_img,solboy_rect)
                 hit_wall = get_hit_wall(solboy_rect, active_walls)
                 if hit_wall:
                     solboy_x = hit_wall.right
